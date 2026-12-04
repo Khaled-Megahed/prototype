@@ -73,6 +73,7 @@ export function StackView({
   currentStep = 0,
   totalSteps = 0,
   hasExecuted = false,
+  compact = false,
 }) {
   const opMeta = getOperationSummary(currentEvent);
   const isPeekOp = currentEvent?.op === 'peek' && !currentEvent?.error;
@@ -85,7 +86,7 @@ export function StackView({
     .reverse();
 
   return (
-    <div className="stack-view-card">
+    <div className={`stack-view-card ${compact ? 'stack-view-card--compact' : ''}`}>
       <div className="stack-view-header">
         <div className="stack-op-group">
           <span className={`op-pill op-pill--${opMeta.tone}`}>

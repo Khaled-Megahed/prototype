@@ -10,6 +10,7 @@ import {
   subscribePythonStatus,
 } from '../ide/pythonRunner';
 import { STACK_HELPERS_PY } from '../ide/stackHelpers';
+import { gradeFinalAssignmentCode } from '../tasks/finalAssignment';
 
 export function useExecution() {
   const [runtimeState, setRuntimeState] = useState(() => getPythonStatus());
@@ -18,6 +19,7 @@ export function useExecution() {
   const [executionResult, setExecutionResult] = useState(null);
   const [singleEvaluation, setSingleEvaluation] = useState(null);
   const [submissionReport, setSubmissionReport] = useState(null);
+  const [assignmentReport, setAssignmentReport] = useState(null);
   const [activeInputLabel, setActiveInputLabel] = useState('');
 
   useEffect(() => {
@@ -89,6 +91,39 @@ export function useExecution() {
     }
   }, []);
 
+  const submitAssignment = useCallback(async ({ code }) => {
+    setIsSubmitting(true);
+    setSingleEvaluation(null);
+
+    try {
+      const report = await gradeFinalAssignmentCode(code);
+      setAssignmentReport(report);
+
+      const focusTest =
+        report.results.find((r) => !r.passed) || report.results[0];
+
+      if (focusTest) {
+        setActiveInputLabel(focusTest.input);
+        setExecutionResult({
+          ok: focusTest.ok,
+          result: focusTest.actual,
+          stdout: focusTest.stdout || '',
+          stderr: '',
+          events: focusTest.events || [],
+          finalStack: focusTest.finalStack || [],
+          error: focusTest.error,
+          errorLine: focusTest.errorLine,
+          traceback: focusTest.traceback,
+          timedOut: focusTest.timedOut,
+        });
+      }
+
+      return report;
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, []);
+
   const inspectTestResult = useCallback((testResult) => {
     if (!testResult) return;
     setActiveInputLabel(testResult.input);
@@ -110,6 +145,7 @@ export function useExecution() {
     setExecutionResult(null);
     setSingleEvaluation(null);
     setSubmissionReport(null);
+    setAssignmentReport(null);
     setActiveInputLabel('');
   }, []);
 
@@ -121,9 +157,11 @@ export function useExecution() {
     executionResult,
     singleEvaluation,
     submissionReport,
+    assignmentReport,
     activeInputLabel,
     executeCode,
     submitChallenge,
+    submitAssignment,
     inspectTestResult,
     clearExecution,
   };
