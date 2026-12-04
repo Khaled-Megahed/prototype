@@ -1,0 +1,100 @@
+:root {
+  /* Palette extracted from the Simular reference visual */
+  --bg-page: #040d10;
+  --bg-radial-teal: rgba(14, 116, 112, 0.28);
+  --bg-radial-amber: rgba(245, 158, 11, 0.09);
+  --bg-card: #08171c;
+  --bg-card-elevated: #0c2128;
+  --bg-subtle: #061216;
+  --bg-ide: #050f13;
+
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7f9ba3;
+
+  --border-color: rgba(20, 230, 200, 0.16);
+  --border-strong: rgba(20, 230, 200, 0.34);
+
+  /* Primary Neon Teal & Secondary Warm Amber */
+  --brand: #14e6c8;
+  --brand-hover: #2ef5d8;
+  --brand-deep: #0b9b88;
+  --brand-soft: rgba(20, 230, 200, 0.12);
+  --amber: #f59e0b;
+  --amber-hover: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+
+  --push-color: #14e6c8;
+  --push-soft: rgba(20, 230, 200, 0.14);
+  --pop-color: #f59e0b;
+  --pop-soft: rgba(245, 158, 11, 0.15);
+  --peek-color: #38bdf8;
+  --peek-soft: rgba(56, 189, 248, 0.14);
+  --check-color: #a78bfa;
+  --check-soft: rgba(167, 139, 250, 0.14);
+  --error-color: #fb7185;
+  --error-soft: rgba(251, 113, 133, 0.15);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(20, 230, 200, 0.08);
+  --glow-teal: 0 0 24px rgba(20, 230, 200, 0.22);
+
+  --font-sans: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 12% 18%, var(--bg-radial-teal), transparent 42%),
+    radial-gradient(circle at 88% 85%, var(--bg-radial-amber), transparent 36%),
+    radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.12), transparent 38%),
+    var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 18, 22, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 230, 200, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 230, 200, 0.45);
+}
