@@ -1,5 +1,6 @@
 .app-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -12,11 +13,12 @@
   position: sticky;
   top: 0;
   z-index: 30;
+  width: 100%;
 }
 
 .header-inner {
-  max-width: 1460px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   padding: 0.55rem 1.25rem;
   display: flex;
   align-items: center;
@@ -179,10 +181,9 @@
 
 /* Main Viewport-Fitted Container */
 .main-container {
-  max-width: 1460px;
   width: 100%;
-  margin: 0 auto;
-  padding: 0.8rem 1.25rem 1rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -314,6 +315,7 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 0.9rem;
   align-items: stretch;
+  flex: 1;
 }
 
 .concept-panel {
@@ -574,6 +576,11 @@
   flex-direction: column;
   gap: 0.85rem;
   min-width: 0;
+  height: 100%;
+}
+
+.concept-visual-col .stack-view-card {
+  flex: 1;
 }
 
 .plates-analogy-card {
@@ -610,7 +617,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
+  flex: 1;
 }
 
 .workspace-col-left,
@@ -1092,6 +1100,22 @@
   border: 1px solid var(--border-color);
   background: var(--bg-ide);
   box-shadow: var(--shadow-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+
+.code-editor-canvas {
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.monaco-fill-wrapper {
+  flex: 1;
+  min-height: 260px;
 }
 
 .code-editor-bar {
@@ -1300,6 +1324,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  flex: 1;
 }
 
 .stack-view-header {
@@ -1408,6 +1433,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
+  flex: 1;
 }
 
 .stack-lifo-hints {
@@ -1425,9 +1451,9 @@
 
 .stack-well {
   width: 100%;
-  max-width: 330px;
-  min-height: 225px;
-  max-height: 280px;
+  max-width: 420px;
+  min-height: 210px;
+  flex: 1;
   overflow-y: auto;
   border: 2.5px solid rgba(20, 230, 200, 0.38);
   border-top: none;
@@ -1840,11 +1866,12 @@
   border-top: 1px solid var(--border-color);
   background: rgba(6, 18, 22, 0.85);
   padding: 0.55rem 1.25rem;
+  width: 100%;
 }
 
 .footer-inner {
-  max-width: 1460px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;

@@ -102,7 +102,8 @@ export function CodeEditor({
 
       <div className="code-editor-canvas">
         <Editor
-          height="305px"
+          height="100%"
+          wrapperProps={{ className: 'monaco-fill-wrapper' }}
           defaultLanguage="python"
           theme="vs-dark"
           value={code}
