@@ -120,8 +120,12 @@ async function ensurePyodide() {
   if (!initPromise) {
     self.postMessage({ type: 'status', status: 'loading' });
     initPromise = (async () => {
-      const indexURL = new URL('/pyodide/', self.location.href).href;
-      const stdlibRemoteUrl = new URL('/pyodide/python_stdlib.pystdlib', self.location.href).href;
+      const base = import.meta.env.BASE_URL || '/';
+      const indexURL = new URL(`${base}pyodide/`, self.location.origin).href;
+      const stdlibRemoteUrl = new URL(
+        `${base}pyodide/python_stdlib.pystdlib`,
+        self.location.origin
+      ).href;
       const stdlibAsset = await getCachedStdlibUrl(stdlibRemoteUrl);
 
       let pyodide;

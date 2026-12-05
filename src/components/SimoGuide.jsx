@@ -1,10 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
 
+const BASE = import.meta.env.BASE_URL || '/';
+
 const SIMO_POSES = {
-  wave: '/assets/simo/simo-wave.png',
-  hint: '/assets/simo/simo-hint.png',
-  celebrate: '/assets/simo/simo-celebrate.png',
+  wave: `${BASE}assets/simo/simo-wave.png`,
+  hint: `${BASE}assets/simo/simo-hint.png`,
+  celebrate: `${BASE}assets/simo/simo-celebrate.png`,
 };
 
 export function SimoGuide({

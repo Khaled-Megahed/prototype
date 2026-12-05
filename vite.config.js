@@ -26,6 +26,7 @@ function pyodideCacheHeadersPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/prototype/' : '/',
   plugins: [react(), pyodideCacheHeadersPlugin()],
   worker: {
     format: 'es',
